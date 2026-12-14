@@ -35,19 +35,19 @@ class TestEnigmaPublic(unittest.TestCase):
     def test_01_plugboard_pairs_are_reciprocal(self):
         """TODO 1: Paired letters swap both ways; other letters stay put."""
         board = Plugboard(("AB", "CD"))
-        self.assertEqual(board.swap(0), 1)   # A -> B
-        self.assertEqual(board.swap(1), 0)   # B -> A
-        self.assertEqual(board.swap(2), 3)   # C -> D
-        self.assertEqual(board.swap(3), 2)   # D -> C
-        self.assertEqual(board.swap(4), 4)   # E is not connected
+        self.assertEqual(board.swap(0), 1)  # A -> B
+        self.assertEqual(board.swap(1), 0)  # B -> A
+        self.assertEqual(board.swap(2), 3)  # C -> D
+        self.assertEqual(board.swap(3), 2)  # D -> C
+        self.assertEqual(board.swap(4), 4)  # E is not connected
         self.assertEqual(board.pairs, ("AB", "CD"))
 
     def test_02_rotor_i_at_a_forward_and_backward(self):
         """TODOs 2, 4: Historical wiring at position A (rings fixed at A)."""
         rotor = Rotor("I", ROTOR_I, notch="Q", position="A")
         self.assertEqual(rotor.position, "A")
-        self.assertEqual(ALPHABET[rotor.forward(0)], "E")   # A -> E
-        self.assertEqual(ALPHABET[rotor.forward(1)], "K")   # B -> K
+        self.assertEqual(ALPHABET[rotor.forward(0)], "E")  # A -> E
+        self.assertEqual(ALPHABET[rotor.forward(1)], "K")  # B -> K
         self.assertEqual(ALPHABET[rotor.backward(4)], "A")  # E -> A
 
     def test_03_rotor_position_changes_the_mapping(self):
